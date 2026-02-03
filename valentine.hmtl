@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      background-color: pink;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 60px;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      position: absolute;
+      z-index: 2;
+    }
+
+    #yes { left: 45%; }
+    #no { left: 55%; }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      from { top: -10%; }
+      to { top: 110%; }
+    }
+
+    /* PHOTO STYLES */
+    .photos {
+      margin-top: 40px;
+      display: none;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .photos img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      margin: 15px;
+      border-radius: 50%;
+      border: 6px solid #ff4d6d;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .photos img:hover {
+      transform: scale(1.05);
+    }
+
+    /* FULLSCREEN IMAGE */
+    #fullscreen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 999;
+    }
+
+    #fullscreen img {
+      margin-top: 5%;
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">❤️ Will you be my Valentine, Dhruvik? ❤️</h1>
+
+  <button id="yes" onclick="sayYes()">Yes ❤️</button>
+  <button id="no" onmouseover="hideNo()">No 💔</button>
+
+  <!-- PHOTOS -->
+  <div class="photos" id="photos">
+    <img src="photo1.jpg" onclick="openFull(this)">
+    <img src="photo2.jpg" onclick="openFull(this)">
+    <img src="photo3.jpg" onclick="openFull(this)">
+    <img src="photo4.jpg" onclick="openFull(this)">
+  </div>
+
+  <!-- FULLSCREEN VIEW -->
+  <div id="fullscreen" onclick="this.style.display='none'">
+    <img id="fullImg">
+  </div>
+
+  <footer id="footer"></footer>
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_7c45b0f4d0.mp3">
+  </audio>
+
+  <script>
+    function sayYes() {
+      document.getElementById("music").play();
+      document.getElementById("question").innerHTML =
+        "💖 You said YES 💖<br>I promise to choose you every day 🥰";
+      document.getElementById("photos").style.display = "block";
+      document.getElementById("footer").innerHTML =
+        "Forever yours,<br><strong>Vrushika ❤️</strong>";
+    }
+
+    function hideNo() {
+      document.getElementById("no").style.display = "none";
+    }
+
+    function openFull(img) {
+      document.getElementById("fullscreen").style.display = "block";
+      document.getElementById("fullImg").src = img.src;
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
